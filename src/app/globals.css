@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   VEDHA JEWELZ B2B WHOLESALE DESIGN SYSTEM
+   Locked Brand Palette:
+   - Deep Plum:         #210817
+   - Dark Maroon:       #12050D
+   - Muted Luxury Gold: #C9A227
+   - Warm Ivory:        #F5EFE6
+   ========================================================================== */
+:root {
+  --color-deep-plum: #210817;
+  --color-dark-maroon: #12050D;
+  --color-muted-gold: #C9A227;
+  --color-warm-ivory: #F5EFE6;
+  --color-ivory-surface: #FAF6F0;
+  --color-ivory-border: #DFD5C5;
+  --color-plum-muted: #471E37;
+
+  --font-serif: 'Crimson Pro', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ease-catalogue: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-dark-maroon);
+  color: var(--color-warm-ivory);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+.font-serif-display {
+  font-family: var(--font-serif);
+}
+
+/* Touch-friendly focus ring */
+:focus-visible {
+  outline: 2px solid var(--color-muted-gold);
+  outline-offset: 2px;
+}
+
+/* Native <dialog> top-layer modal containment per modern web standards */
+dialog:not([open]) {
+  display: none;
+}
+
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  border: none;
+  padding: 0;
+  max-width: 95vw;
+  max-height: 90dvh;
+}
+
+dialog::backdrop {
+  background-color: rgba(18, 5, 13, 0.84);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Restrained transition utility */
+.catalogue-fade {
+  transition: opacity 200ms var(--ease-catalogue), transform 200ms var(--ease-catalogue);
+}
+
+/* Clean custom scrollbar inside ivory panels */
+.ivory-scroll {
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(33, 8, 23, 0.35) transparent;
+}
